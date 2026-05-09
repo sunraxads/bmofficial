@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bargain Master</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;
+n.push=n;
+n.loaded=!0;
+n.version='2.0';
+n.queue=[];
+t=b.createElement(e);
+t.async=!0;
+t.src=v;
+s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}
+(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '1876899229633340');
+fbq('track', 'PageView');
+</script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#030712;
+color:white;
+overflow-x:hidden;
+
+background-image:
+radial-gradient(circle at top left, rgba(0,255,255,0.08), transparent 25%),
+radial-gradient(circle at bottom right, rgba(124,58,237,0.15), transparent 30%);
+}
+
+/* Glow Background */
+
+.glow{
+position:fixed;
+width:320px;
+height:320px;
+border-radius:50%;
+filter:blur(110px);
+opacity:0.35;
+z-index:-1;
+}
+
+.glow1{
+background:#00e5ff;
+top:-80px;
+left:-80px;
+}
+
+.glow2{
+background:#7c3aed;
+bottom:-100px;
+right:-100px;
+}
+
+/* Hero */
+
+.hero{
+padding:75px 20px 40px;
+text-align:center;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:999px;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.08);
+color:#cbd5e1;
+font-size:13px;
+margin-bottom:24px;
+backdrop-filter:blur(12px);
+}
+
+h1{
+font-size:60px;
+line-height:1.1;
+margin-bottom:18px;
+font-weight:800;
+
+background:linear-gradient(90deg,#00f0ff,#7c3aed);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:0 0 25px rgba(0,240,255,0.25);
+
+letter-spacing:-2px;
+}
+
+.tech-line{
+width:180px;
+height:3px;
+margin:28px auto;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+#00f0ff,
+transparent
+);
+
+box-shadow:0 0 18px #00f0ff;
+
+border-radius:999px;
+}
+
+.tagline{
+max-width:700px;
+margin:auto;
+color:#cbd5e1;
+font-size:18px;
+line-height:1.7;
+}
+
+/* Telegram Button */
+
+.telegram-btn{
+
+position:relative;
+overflow:hidden;
+
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+
+margin-top:30px;
+
+padding:17px 30px;
+
+border-radius:16px;
+
+background:
+linear-gradient(
+135deg,
+#00f0ff,
+#0077ff,
+#7c3aed
+);
+
+color:white;
+text-decoration:none;
+font-weight:700;
+font-size:17px;
+
+box-shadow:
+0 0 25px rgba(0,240,255,0.45),
+0 0 60px rgba(124,58,237,0.25);
+
+transition:0.3s ease;
+
+animation:pulse 2.4s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.04);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* Light Sweep */
+
+.telegram-btn::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:-120%;
+
+width:80px;
+height:100%;
+
+background:rgba(255,255,255,0.35);
+
+transform:skewX(-20deg);
+
+transition:0.6s;
+}
+
+.telegram-btn:hover::before{
+left:130%;
+}
+
+.telegram-btn:hover{
+transform:translateY(-3px);
+}
+
+/* Sections */
+
+section{
+padding:28px 20px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:24px;
+}
+
+.section-title h2{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.section-title p{
+color:#94a3b8;
+font-size:15px;
+}
+
+/* Cards */
+
+.cards{
+max-width:1050px;
+margin:auto;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(240px,1fr));
+
+gap:18px;
+}
+
+.card{
+
+position:relative;
+overflow:hidden;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(14px);
+
+box-shadow:
+0 0 25px rgba(0,255,255,0.05);
+
+border-radius:22px;
+
+padding:24px;
+
+transition:0.3s ease;
+}
+
+/* Card Shine */
+
+.card::before{
+
+content:'';
+
+position:absolute;
+
+inset:0;
+
+background:
+linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.06),
+transparent
+);
+
+transform:translateX(-120%);
+
+transition:0.8s;
+}
+
+.card:hover::before{
+transform:translateX(120%);
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:rgba(0,240,255,0.35);
+}
+
+.card h3{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.card p{
+color:#cbd5e1;
+line-height:1.6;
+font-size:15px;
+}
+
+/* Final CTA */
+
+.final-box{
+
+max-width:850px;
+
+margin:35px auto;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(14px);
+
+border-radius:28px;
+
+padding:36px 24px;
+
+text-align:center;
+}
+
+.final-box h2{
+font-size:30px;
+margin-bottom:14px;
+}
+
+.final-box p{
+color:#cbd5e1;
+line-height:1.6;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:30px 20px;
+color:#64748b;
+font-size:14px;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+h1{
+font-size:44px;
+}
+
+.tagline{
+font-size:16px;
+}
+
+.section-title h2,
+.final-box h2{
+font-size:25px;
+}
+
+.telegram-btn{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="badge">
+⚡ DAILY AMAZON & FLIPKART DEALS
+</div>
+
+<h1>Bargain Master</h1>
+
+<div class="tech-line"></div>
+
+<p class="tagline">
+Hidden deals, instant alerts, and crazy price drops before everyone else.
+</p>
+
+<a href="https://t.me/bargainmasterofficial"
+class="telegram-btn"
+target="_blank">
+
+📲 Join Bargain Master
+
+</a>
+
+</div>
+
+<!-- BENEFITS -->
+
+<section>
+
+<div class="section-title">
+
+<h2>Why People Join</h2>
+
+<p>
+Smart shoppers save more with fast deal alerts.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>⚡ Fast Alerts</h3>
+
+<p>
+Get notified before deals expire or prices increase.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔥 Loot Deals</h3>
+
+<p>
+Crazy discounts on trending Amazon & Flipkart products.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🛒 Daily Offers</h3>
+
+<p>
+Fresh handpicked deals updated every single day.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DEALS -->
+
+<section>
+
+<div class="section-title">
+
+<h2>Latest Deal Drops</h2>
+
+<p>
+Preview of the kind of deals shared inside the Telegram channel.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>🎧 Noise Earbuds</h3>
+
+<p>
+₹2,999 → ₹799
+<br><br>
+⚡ Limited-Time Deal
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⌚ Smartwatch Offer</h3>
+
+<p>
+₹4,999 → ₹1,299
+<br><br>
+🔥 Coupon Applied
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🛒 Amazon Loot</h3>
+
+<p>
+Massive bank discount + coupon combo.
+<br><br>
+💸 Selling Fast
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL CTA -->
+
+<div class="final-box">
+
+<h2>Don’t Miss The Next Big Deal</h2>
+
+<p>
+Join Bargain Master now and stay ahead of everyone else.
+</p>
+
+<a href="https://t.me/bargainmasterofficial"
+class="telegram-btn"
+target="_blank">
+
+📲 Join Bargain Master
+
+</a>
+
+</div>
+
+<footer>
+
+© 2026 Bargain Master • All Rights Reserved
+
+</footer>
+
+</body>
+</html>
